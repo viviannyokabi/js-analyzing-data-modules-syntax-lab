@@ -1,18 +1,18 @@
+require('datejs')
 function combineUsers(...args) {
   const combinedObject = {
     users: []
-  };
-
-  for (const userArray of args) {
-    combinedObject.users.push(...userArray);
   }
 
-  const today = new Date();
-  combinedObject.merge_date = `${today.getMonth() + 1}/${today.getDate()}/${today.getFullYear()}`;
+  for (const userArray of args) {
+    combinedObject.users.push(...userArray)
+  }
 
-  return combinedObject;
+  combinedObject.merge_date = Date.today().toString('M/d/yyyy')
+
+  return combinedObject
 }
 
 module.exports = {
   ...(typeof combineUsers !== 'undefined' && { combineUsers })
-};
+}
